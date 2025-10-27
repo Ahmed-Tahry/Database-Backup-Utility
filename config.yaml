@@ -1,0 +1,34 @@
+# Configuration for the Database Backup Utility
+
+# --- Database Connections ---
+# Define connection details for each of your databases.
+connections:
+  postgres_local:
+    type: postgresql
+    host: localhost
+    port: 5432
+    user: postgres
+    password: your_password
+    dbname: your_db
+
+# --- Storage Destinations ---
+# Define where backups should be stored.
+storage:
+  local_backups:
+    type: local
+    path: ./backups
+  
+  s3_bucket:
+    type: s3
+    bucket: your-s3-bucket-name
+    region: us-east-1
+    # Credentials will be loaded from standard AWS environment variables
+    # (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+
+# --- Backup Jobs ---
+# Define specific backup jobs. Each job ties a database to a storage destination.
+jobs:
+  daily_db_backup:
+    connection: postgres_local
+    storage: local_backups
+    # schedule: "0 2 * * *" # (Cron format for 2 AM daily) - To be implemented
